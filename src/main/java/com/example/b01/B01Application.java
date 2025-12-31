@@ -1,14 +1,14 @@
 package com.example.b01;
 
-import org.junit.Test;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
-@SpringBootTest
-public class B01ApplicationTests {
+@SpringBootApplication
+@EnableJpaAuditing
+public class B01Application {
 
-    @Test
-    void contextLoads() {
-
+    public static void main(String[] args) {
+        SpringApplication.run(B01Application.class, args);
     }
-
 }
