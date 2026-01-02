@@ -10,6 +10,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import com.example.b01.domain.Board;
 import com.example.b01.domain.Reply;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.stream.IntStream;
 
 @SpringBootTest
 @Log4j2
@@ -20,19 +23,20 @@ public class ReplyRepositoryTests {
 
     @Test
     public void testInsert() {
+        IntStream.rangeClosed(1, 100).forEach(i -> {
+            Long bno = 100L;
 
-        Long bno = 100L;
+            Board board = Board.builder().bno(bno).build();
 
-        Board board = Board.builder().bno(bno).build();
+            Reply reply = Reply.builder().board(board)
+                                         .replyText("1234")
+                                         .replyer("replyer1").build();
 
-        Reply reply = Reply.builder().board(board)
-                .replyText("1234")
-                .replyer("replyer1").build();
-
-        replyRepository.save(reply);
-
+            replyRepository.save(reply);
+        });
     }
 
+    @Transactional
     @Test
     public void testBoardReplies() {
 
